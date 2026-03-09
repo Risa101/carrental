@@ -1,0 +1,46 @@
+:root{
+  --bg:#0a0a0a; --card:#191416; --panel:#151213; --stroke:#2e2728;
+  --text:#fafafa; --muted:#d0d0d0;
+  --gold:#d6b35f; --gold-2:#f0d98a;
+  --radius:1rem; --shadow:0 20px 60px rgba(0,0,0,.5);
+}
+html,body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+a{text-decoration:none}
+
+.navbar{background:rgba(12,10,10,.55);backdrop-filter:blur(12px);border-bottom:1px solid var(--stroke)}
+.btn-gold{background:var(--gold);color:#111;border:none}
+.btn-gold:hover{background:var(--gold-2);color:#111}
+.btn-outline-gold{border:1px solid var(--gold);color:var(--gold)}
+.btn-outline-gold:hover{background:var(--gold);color:#111}
+
+.hero{
+  min-height:92vh;display:flex;align-items:center;justify-content:center;text-align:center;
+  background:
+    radial-gradient(110% 70% at 80% 0%, rgba(214,179,95,.18), transparent 60%),
+    linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.85)),
+    url('../img/ferrari.jpg') center/cover no-repeat;
+  border-bottom:1px solid var(--stroke);
+}
+.hero-title{font-size:clamp(2.2rem,6vw,4rem);font-weight:900}
+.hero-sub{color:var(--muted);letter-spacing:.16em}
+
+.section{padding-block:min(8vh,70px)}
+.search-card{background:#151213;border:1px solid var(--stroke);border-radius:1rem;box-shadow:var(--shadow)}
+.search-card .form-label{color:#fff;font-weight:700}
+.search-card .form-control,.search-card .form-select{background:#121011;color:#fff;border:1px solid var(--stroke);height:50px}
+.search-actions{display:flex;gap:10px;justify-content:flex-end}
+@media (max-width:575.98px){.search-actions{flex-direction:column}}
+.brand-chip{border:1px solid var(--stroke);background:#171415;color:#fff;border-radius:999px;padding:.5rem 1rem;display:inline-flex;gap:.45rem;align-items:center}
+.brand-chip input{accent-color:var(--gold)}
+
+.card-car{background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden;transition:.25s transform,.25s box-shadow}
+.card-car:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card-car img{height:220px;object-fit:cover;width:100%}
+.price{color:#111;background:var(--gold);border-radius:999px;padding:.42rem .9rem;font-weight:800}
+.card-car small{color:var(--gold-2);font-weight:500}
+
+.faq-btn{background:#171415;border:1px solid var(--stroke);color:#fff;border-radius:.75rem;text-align:left}
+.faq-btn:hover{background:#1d1a1a}
+.faq-body{color:#d7d7d7;border-left:2px solid var(--gold);margin-left:.25rem}
+
+.footer{border-top:1px solid var(--stroke);color:var(--muted)}

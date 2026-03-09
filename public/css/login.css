@@ -1,0 +1,66 @@
+:root{
+  --bg:#0a0a0a; --surface:#111011; --panel:#151213; --card:#191416; --stroke:#2e2728;
+  --text:#fafafa; --muted:#cfcfcf;
+  --gold:#d6b35f; --gold-2:#f0d98a;
+  --radius:1rem; --shadow:0 24px 60px rgba(0,0,0,.55);
+}
+
+html,body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+}
+
+a{ text-decoration:none; }
+
+.navbar{
+  background:rgba(12,10,10,.55);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--stroke);
+}
+.nav-link{ color:#fff !important; opacity:.9; }
+.nav-link:hover{ opacity:1; }
+.brand{ color:#fff !important; font-weight:800; letter-spacing:.03em; }
+
+.btn-gold{
+  background:var(--gold); color:#111; border:none;
+}
+.btn-gold:hover{ background:var(--gold-2); color:#111; }
+
+.btn-outline-gold{
+  border:1px solid var(--gold); color:var(--gold);
+}
+.btn-outline-gold:hover{ background:var(--gold); color:#111; }
+
+.auth-wrap{
+  min-height:calc(100vh - 64px);
+  display:flex; align-items:center; justify-content:center;
+  background:
+    radial-gradient(120% 70% at 80% 0%, rgba(214,179,95,.14), transparent 58%),
+    linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.7)),
+    url('../img/bg-login.jpg') center/cover no-repeat;
+  border-bottom:1px solid var(--stroke);
+}
+
+.auth-card{
+  width:min(440px,92vw);
+  background:linear-gradient(180deg,#181214,#131012);
+  border:1px solid var(--stroke);
+  border-radius:1.2rem;
+  padding:24px;
+  box-shadow:var(--shadow);
+}
+
+.control{
+  background:#121011;
+  border:1px solid var(--stroke);
+  color:#fff;
+  height:48px;
+  border-radius:.8rem;
+  padding:0 .9rem;
+  font-weight:600;
+}
+.control::placeholder{ color:#9e9e9e; }
+
+.divider{ border-top:1px solid #3a3030; }
+.muted{ color:var(--muted); }

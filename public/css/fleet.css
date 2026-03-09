@@ -1,0 +1,156 @@
+:root{
+  --bg:#0a0a0a; --panel:#111013; --card:#161216; --stroke:#272125;
+  --text:#f7f7f7; --muted:#cfcfcf; --muted2:#a8a1a1;
+  --gold:#d8b76a; --gold-2:#f0dc98; --accent:#ffe6a2;
+  --success:#22c55e; --warn:#eab308; --danger:#ef4444;
+  --radius:1.1rem; --shadow:0 28px 60px rgba(0,0,0,.55);
+}
+
+html,body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+}
+a{ text-decoration:none; color:inherit; }
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative; padding:64px 0 22px; border-bottom:1px solid var(--stroke);
+  background:radial-gradient(1200px 420px at 10% 0%,rgba(216,183,106,.15),transparent 55%);
+}
+.crumb a{ color:var(--muted2); }
+.crumb .sep{ opacity:.35; margin:0 .25rem; }
+.title{ letter-spacing:.2px; }
+.badge-price{
+  background:linear-gradient(160deg,var(--gold),var(--gold-2));
+  color:#191919; border-radius:999px; padding:.52rem 1rem; font-weight:900;
+  box-shadow:0 10px 28px rgba(216,183,106,.35);
+}
+.chip{
+  background:#1a1618; border:1px solid var(--stroke); color:var(--muted);
+  border-radius:999px; padding:.35rem .7rem; line-height:1;
+}
+.status{
+  border-radius:999px; padding:.35rem .7rem; font-weight:800; line-height:1;
+  border:1px solid transparent;
+}
+.status.available{ background:rgba(34,197,94,.12); color:#b8ffd8; border-color:rgba(34,197,94,.25); }
+.status.reserved{  background:rgba(234,179,8,.12); color:#ffe48a; border-color:rgba(234,179,8,.25); }
+.status.maint{     background:rgba(239,68,68,.12); color:#ffb3b3; border-color:rgba(239,68,68,.25); }
+
+/* ---------- GALLERY ---------- */
+.gallery{
+  background:var(--card); border:1px solid var(--stroke); border-radius:var(--radius);
+  overflow:hidden; box-shadow:var(--shadow);
+}
+.carousel-item img{
+  height:min(56vh,560px); width:100%; object-fit:cover; display:block; background:#0f0d0f;
+}
+.thumbs{
+  display:flex; gap:.6rem; padding:.8rem; overflow-x:auto;
+  background:linear-gradient(180deg,#171315,#141013);
+  scrollbar-width:none;
+}
+.thumbs::-webkit-scrollbar{ display:none; }
+.thumb{
+  flex:0 0 96px; height:72px; border:1px solid var(--stroke); border-radius:.65rem;
+  overflow:hidden; cursor:pointer; opacity:.9; transition:transform .18s ease,opacity .18s ease,border-color .18s ease;
+  background:#120f11;
+}
+.thumb img{ width:100%; height:100%; object-fit:cover; }
+.thumb.active,.thumb:hover{ opacity:1; border-color:#6b5b3a; transform:translateY(-1px); }
+
+/* ---------- SPECS ---------- */
+.specs{
+  background:linear-gradient(180deg,#171317,#141114); border:1px solid var(--stroke);
+  border-radius:var(--radius); padding:1rem; box-shadow:var(--shadow);
+}
+.spec{
+  display:flex; align-items:center; gap:.75rem; padding:.75rem; border-radius:.8rem;
+  border:1px dashed #2e2629; background:#141013;
+}
+.spec i{ color:var(--gold); }
+.spec .label{ color:#bdbdbd; font-size:.92rem; }
+.spec .val{ margin-left:auto; font-weight:750; }
+
+/* ---------- BOOKING ---------- */
+.booking{
+  position:sticky; top:88px; background:rgba(20,18,20,.9); backdrop-filter:blur(12px);
+  border:1px solid var(--stroke); border-radius:1.2rem; padding:1.2rem; box-shadow:var(--shadow);
+}
+.control{
+  background:#110f11; border:1px solid var(--stroke); color:#fefefe; height:48px;
+  border-radius:.9rem; padding:0 .95rem; font-weight:600;
+}
+.input-group-text{
+  background:#141113; border:1px solid var(--stroke); color:#a9a9a9;
+  border-radius:.9rem 0 0 .9rem;
+}
+/* อย่าทับ Bootstrap ทั้งโปรเจกต์: จำกัดเฉพาะใน .booking/.compare-bar/.modal */
+.booking .btn-primary,
+.compare-bar .btn-compare,
+.modal .btn-ghost{
+  border-radius:.9rem; font-weight:800;
+}
+.booking .btn-primary{
+  background:linear-gradient(160deg,var(--gold),var(--gold-2)); border:none; color:#181818;
+}
+.booking .btn-primary:hover{ filter:brightness(1.07); }
+.price-line{ display:flex; justify-content:space-between; align-items:center; padding:.35rem 0; }
+.price-line .k{ color:#bdbdbd; }
+.total{
+  border-top:1px dashed #3a3135; margin-top:.6rem; padding-top:.6rem;
+  font-weight:900; font-size:1.1rem;
+}
+
+/* ---------- PEERS ---------- */
+.peer-card{
+  background:#171216; border:1px solid var(--stroke); border-radius:1rem; padding:.6rem;
+  transition:transform .15s ease, border-color .15s ease;
+}
+.peer-card:hover{ transform:translateY(-2px); border-color:#6b5b3a; }
+
+/* ---------- COMPARE BAR + MODAL ---------- */
+.compare-bar{
+  position:fixed; left:50%; transform:translateX(-50%); bottom:18px; z-index:1050;
+  background:#151114; border:1px solid var(--stroke); border-radius:1rem;
+  box-shadow:var(--shadow); padding:.6rem .8rem; min-width:260px;
+}
+.cmp-pill{
+  background:#21191c; border:1px dashed #3b3034; color:#eaeaea; border-radius:.7rem; padding:.35rem .6rem;
+}
+.cmp-thumb{
+  width:52px; height:38px; object-fit:cover; border-radius:.5rem; border:1px solid var(--stroke);
+}
+.btn-ghost{ background:#181216; border:1px solid var(--stroke); color:#eaeaea; border-radius:.7rem; }
+.btn-ghost:hover{ border-color:#6b5b3a; }
+.btn-compare{
+  background:linear-gradient(160deg,var(--gold),var(--gold-2)); color:#191919; border:none; font-weight:800; border-radius:.8rem;
+}
+.btn-compare:disabled{ opacity:.55; filter:grayscale(.2); }
+.cmp-slot{
+  display:flex; align-items:center; gap:.5rem; background:#181216;
+  border:1px dashed #3b3034; border-radius:.7rem; padding:.35rem .5rem;
+}
+.cmp-remove{ cursor:pointer; }
+.cmp-add-btn{
+  background:#20181b; border:1px solid #3b3034; color:#d8d8d8; border-radius:.6rem; padding:.35rem .6rem;
+}
+
+.modal-content{ background:#151114; color:#f5f5f5; border:1px solid var(--stroke); }
+.table-compare thead th{ border-color:#3a2f33; }
+.table-compare td, .table-compare th{ border-color:#2a2226; vertical-align:middle; }
+.table-compare tr:nth-child(even){ background:#151015; }
+.cmp-badge{ background:#221a1d; border:1px solid #3b3034; border-radius:999px; padding:.2rem .5rem; }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 991.98px){
+  .hero{ padding:40px 0 16px; }
+  .carousel-item img{ height:46vh; }
+  .booking{ top:70px; }
+  .compare-bar{ left:12px; transform:none; right:12px; min-width:auto; }
+}
+@media (max-width: 575.98px){
+  .thumb{ flex-basis:84px; height:64px; }
+  .badge-price{ padding:.45rem .9rem; }
+}
